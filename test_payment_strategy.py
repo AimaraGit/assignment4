@@ -47,7 +47,6 @@ class TestPaymentProcessor(unittest.TestCase):
     def setUp(self):
         self.processor = PaymentProcessor()
 
-    #Basic strategy execution
     def test_credit_card_strategy(self):
         self.processor.set_strategy(CreditCardPayment())
         result = self.processor.process_payment(100)
@@ -61,7 +60,6 @@ class TestPaymentProcessor(unittest.TestCase):
         result = self.processor.process_payment(100)
         self.assertEqual(result, "Processing crypto payment of $100")
 
-    #Strategy switching at runtime 
     def test_strategy_switching(self):
         self.processor.set_strategy(CreditCardPayment())
         result1 = self.processor.process_payment(200)
@@ -82,7 +80,6 @@ class TestPaymentProcessor(unittest.TestCase):
             result = self.processor.process_payment(50)
             self.assertIn(keyword, result)
 
-    #error cases
     def test_no_strategy_raises_error(self):
         with self.assertRaises(ValueError):
             self.processor.process_payment(100)
