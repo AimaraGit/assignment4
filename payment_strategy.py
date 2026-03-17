@@ -1,12 +1,10 @@
 from abc import ABC, abstractmethod
 
-#Strategy Interface
 class PaymentStrategy(ABC):
     @abstractmethod
     def pay(self, amount: float) -> str:
         pass
 
-#Concrete Strategies
 class CreditCardPayment(PaymentStrategy):
     def pay(self, amount: float) -> str:
         message = f"Processing credit card payment of ${amount}"
@@ -25,14 +23,12 @@ class CryptoPayment(PaymentStrategy):
         print(message)
         return message
 
-#Apple Pay Strategy (no existing code modified)
 class ApplePayPayment(PaymentStrategy):
     def pay(self, amount: float) -> str:
         message = f"Processing Apple Pay payment of ${amount}"
         print(message)
         return message
 
-#Context Class
 class PaymentProcessor:
     def __init__(self):
         self._strategy: PaymentStrategy | None = None
@@ -47,7 +43,6 @@ class PaymentProcessor:
             raise ValueError("No payment strategy set. Call set_strategy() first.")
         return self._strategy.pay(amount)
 
-# Quick demo
 if __name__ == "__main__":
     processor = PaymentProcessor()
     processor.set_strategy(CreditCardPayment())
